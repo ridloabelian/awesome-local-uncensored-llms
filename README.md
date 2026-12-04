@@ -61,3 +61,15 @@ Curated list of **50 free uncensored, abliterated, and heretic open-weight LLMs*
 ## Related
 - [Sovereign Local LLM Auditor (HF Space)](https://huggingface.co/spaces/ridloabelian/sovereign-local-llm-auditor)
 - [Halal-Calibrated Alignment Bench (HF Space)](https://huggingface.co/spaces/ridloabelian/halal-calibrated-alignment-bench)
+
+## 16GB VRAM Sweet-Spot & Additional Variants
+
+Curated additions from [@alannnfx](https://x.com/alannnfx/status/2117851057703575639) and [@Akasheth_](https://x.com/Akasheth_/status/2127357889119764597):
+
+| Model | Est. Params | Q4_K_M (VRAM) | Notes |
+|---|---:|---:|---|
+| [`localgstar/Qwen3.5-9B-Uncensored`](https://huggingface.co/localgstar/Qwen3.5-9B-Uncensored) | 9B | ~5.7 GB | Fits 8GB–16GB VRAM |
+| [`OS-Software/LFM2.5-24B-A2B-Uncensored-Heretic-GGUF`](https://huggingface.co/OS-Software/LFM2.5-24B-A2B-Uncensored-Heretic-GGUF) | 24B (A2B) | ~15.2 GB | Sparse MoE for 16GB VRAM |
+| [`mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF`](https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF) | 9B | ~5.7 GB | Pre-quantized GGUF |
+| [`llmfan46/Gemma-4-Garnet-V2-31B-it-ultra-uncensored-heretic-GGUF`](https://huggingface.co/llmfan46/Gemma-4-Garnet-V2-31B-it-ultra-uncensored-heretic-GGUF) | 31B | ~19.6 GB | Pre-quantized GGUF (24GB+ VRAM) |
+| [`dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8`](https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8) | — | Check repo | FP8 high-end hardware |
