@@ -1,0 +1,59 @@
+name: Catalog Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check catalog consistency
+        run: python3 scripts/catalog.py check
+
+  live-audit:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit Hugging Face API availability
+        run: python3 scripts/catalog.py sync --dry-run --fail-on-error
+      - name: Prepare lychee output directory
+        run: mkdir -p lychee
+      - name: Check markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --accept 200,206,429
+            --exclude "https?://(www\.)?x\.com/"
+            --exclude "github\.com/ridloabelian/.*/stargazers"
+            README.md CONTRIBUTING.md CATALOG_AUDIT.md
+          fail: true
+      - name: Create issue when live audit fails
+        if: failure()
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "chore: weekly catalog audit found unreachable models or broken links"
+          content-filepath: ./lychee/out.md
+          labels: maintenance,broken-link
